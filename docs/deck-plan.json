@@ -1,0 +1,287 @@
+{
+  "audience": "Capstone review panel (internal and external examiners) at KL University",
+  "goal": "Accept the project as a complete capstone: the limitation was reproduced, the contribution is measured, and the evidence is verifiable",
+  "narrative": "Flaky end-to-end tests are a measurable property of the test-execution system, not an unavoidable fact of life: waiting and state isolation each remove a distinct failure class, and the residual failures are diagnosable from a trace.",
+  "brand_name": "",
+  "brand_source": "none",
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "internal",
+      "title": "Acceptance campaign records: per-test execution records, run manifest and computed summary for conditions A, B and C",
+      "publisher": "Project repository (results/)",
+      "published": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "kind": "internal",
+      "title": "Negative-test, recovery and load campaign records (NT-1 to NT-5, nine fault injections, 1522 measured requests)",
+      "publisher": "Project repository (results/)",
+      "published": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "kind": "internal",
+      "title": "Trace-bundle scoring records and bundle-coverage measurement",
+      "publisher": "Project repository (results/DIAGNOSIS-RUBRIC.md)",
+      "published": "2026-11-30"
+    },
+    {
+      "id": "s4",
+      "kind": "external",
+      "title": "Playwright: a framework for web testing and automation",
+      "publisher": "Microsoft, GitHub repository (Apache 2.0)",
+      "url": "https://github.com/microsoft/playwright",
+      "published": "2019"
+    },
+    {
+      "id": "s5",
+      "kind": "internal",
+      "title": "KL University capstone project portal record, use-case CLOUD-61",
+      "publisher": "Koneru Lakshmaiah Education Foundation",
+      "published": "2026-11-30"
+    }
+  ],
+  "slides": [
+    {
+      "number": 1,
+      "role": "cover",
+      "visual": "cover",
+      "title": "Deterministic Cross-Browser End-to-End Test Automation",
+      "subtitle": "Capstone review \u00b7 use-case CLOUD-61 \u00b7 Auto-waiting, state isolation and trace-based diagnosis"
+    },
+    {
+      "number": 2,
+      "role": "content",
+      "visual": "cards",
+      "title": "Flaky tests fail for three reasons",
+      "takeaway": "Each failure class has its own signature and its own remedy, so they must be measured separately.",
+      "supporting_points": [
+        "Synchronisation: the test acts on state that is not yet stable",
+        "State coupling: a test's outcome depends on a neighbour's data",
+        "Evidence: the failure cannot be explained without re-running it"
+      ],
+      "source_ids": [
+        "s1"
+      ]
+    },
+    {
+      "number": 3,
+      "role": "content",
+      "visual": "cards",
+      "title": "Three conditions isolate two mechanisms",
+      "takeaway": "A to B changes only the wait policy; B to C changes only isolation, on identical code.",
+      "supporting_points": [
+        "A: fixed sleep 800 ms, one shared account and data namespace",
+        "B: state-based auto-waiting, shared account unchanged",
+        "C: auto-waiting plus one account per worker and one namespace per test",
+        "Frozen envelope: same workload, versions, worker count and budget"
+      ],
+      "source_ids": [
+        "s1"
+      ]
+    },
+    {
+      "number": 4,
+      "role": "content",
+      "visual": "text",
+      "title": "The system has three planes",
+      "takeaway": "Separating control, execution and evidence is what makes the contribution ablatable and the failure diagnosable.",
+      "supporting_points": [
+        "Control plane: workload, worker pool, account pool, data namespace policy",
+        "Execution plane: actionability checks, web-first assertions, trace recording",
+        "Evidence plane: bundle store, frozen five-criterion rubric, coverage metric",
+        "Application under test is instrumented so faults can be injected on purpose"
+      ],
+      "source_ids": [
+        "s4"
+      ]
+    },
+    {
+      "number": 5,
+      "role": "content",
+      "visual": "column",
+      "title": "Flakiness fell to zero",
+      "takeaway": "Waiting removed three quarters of the flakiness; isolation removed the remainder.",
+      "supporting_points": [
+        "Test-level flakiness rate with Wilson 95% intervals",
+        "A 50.0% [21.5-78.5] \u00b7 B 12.5% [2.2-47.1] \u00b7 C 0.0% [0.0-32.4]",
+        "Condition C: 112 test executions over 14 repetitions, no failure of any kind"
+      ],
+      "source_ids": [
+        "s1"
+      ],
+      "data_shape": "discrete-comparison",
+      "data": {
+        "unit": "%",
+        "basis": "Share of test cases that both passed and failed across repetitions",
+        "order": "categorical",
+        "part_to_whole": false,
+        "categories": [
+          "A fixed sleeps",
+          "B auto-wait",
+          "C isolated"
+        ],
+        "series": [
+          {
+            "name": "Flakiness rate",
+            "values": [
+              50.0,
+              12.5,
+              0.0
+            ]
+          }
+        ],
+        "coverage_note": "Independent rates per condition, not shares of one whole; the remainder in each case is tests that passed in every repetition"
+      }
+    },
+    {
+      "number": 6,
+      "role": "content",
+      "visual": "text",
+      "title": "Failures move from spread to concentrated",
+      "takeaway": "Fixed sleeps break any test that reads early; shared state breaks only the test that writes.",
+      "supporting_points": [
+        "Under A, four of eight tests are flaky, spread across the suite",
+        "Under B, one test is flaky: the settings test that mutates shared state",
+        "Under C, none are flaky across fourteen repetitions",
+        "The concentration is the evidence that isolation, not timing, was the remaining cause"
+      ],
+      "source_ids": [
+        "s1"
+      ]
+    },
+    {
+      "number": 7,
+      "role": "content",
+      "visual": "text",
+      "title": "The last failure was in our own test",
+      "takeaway": "Auto-waiting cannot remove a defect in the test's synchronisation model, and the trace proved it.",
+      "supporting_points": [
+        "The test waited on 'button is enabled', which is true before listeners attach",
+        "The trace showed the click landing inside the hydration window",
+        "Correct condition: wait for the hydration flag, not for enabled",
+        "Reported as a finding rather than silently fixed"
+      ],
+      "source_ids": [
+        "s3"
+      ]
+    },
+    {
+      "number": 8,
+      "role": "content",
+      "visual": "text",
+      "title": "Every execution carries its own evidence",
+      "takeaway": "Diagnosis is scored, and the instrument is allowed to refuse when the evidence cannot support a cause.",
+      "supporting_points": [
+        "Frozen rubric: five criteria, 20 points each, anchors fixed before the system was built",
+        "Score rose from 76 to 100 after explicit trace capture replaced the runner's lifecycle",
+        "Bundle coverage is reported separately: 1 of 7 failing executions in the sampled run",
+        "An empty bundle returns 'insufficient evidence', never a guessed cause"
+      ],
+      "source_ids": [
+        "s3"
+      ]
+    },
+    {
+      "number": 9,
+      "role": "content",
+      "visual": "text",
+      "title": "Faults are injected, not simulated",
+      "takeaway": "Five mandatory negative tests pass, including a partial failure that loses and duplicates nothing.",
+      "supporting_points": [
+        "NT-1: 11 of 11 injected failures attributed to the fault; recovery 2.96 s",
+        "NT-2: collision in 7 of 12 rounds when shared, 0 of 48 when isolated",
+        "NT-3 / NT-4: refusal to diagnose, and a named telemetry gap",
+        "NT-5: 0 duplicate and 0 lost writes across 64 ambiguous responses"
+      ],
+      "source_ids": [
+        "s2"
+      ]
+    },
+    {
+      "number": 10,
+      "role": "content",
+      "visual": "column",
+      "title": "Determinism costs wall-clock time",
+      "takeaway": "A fixed sleep is fast because it guesses; state-based waiting observes, and pays the latency it used to skip.",
+      "supporting_points": [
+        "Mean suite duration per repetition",
+        "A 17.8 s \u00b7 B 62.0 s \u00b7 C 58.4 s, a 3.4\u00d7 increase",
+        "Reported as the paired resource cost rather than treated as an implementation detail"
+      ],
+      "source_ids": [
+        "s1"
+      ],
+      "data_shape": "discrete-comparison",
+      "data": {
+        "unit": "seconds",
+        "basis": "Mean wall-clock duration of one suite repetition under the frozen envelope",
+        "order": "categorical",
+        "part_to_whole": false,
+        "categories": [
+          "A fixed sleeps",
+          "B auto-wait",
+          "C isolated"
+        ],
+        "series": [
+          {
+            "name": "Suite duration",
+            "values": [
+              17.8,
+              62.0,
+              58.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "role": "content",
+      "visual": "text",
+      "title": "What is not measured",
+      "takeaway": "Four boundaries are stated with the same weight as the results, because a claim without its envelope is not a result.",
+      "supporting_points": [
+        "One browser engine locally; three-engine portability is instrumented, not measured",
+        "Reduced repetitions: the interval on C still extends to a third of test cases",
+        "Bundle coverage 1 of 7, so the diagnostic score describes the bundles that exist",
+        "Application-level faults only; platform faults need the cloud testbed"
+      ],
+      "source_ids": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "number": 12,
+      "role": "content",
+      "visual": "text",
+      "title": "Next: engines, platform faults, coverage",
+      "takeaway": "Three concrete steps turn the current signal into a measurement at full scale.",
+      "supporting_points": [
+        "Run the campaign at 50 repetitions across Chromium, Firefox and WebKit in CI",
+        "Move fault injection to the platform so recovery is tested against unanticipated faults",
+        "Raise bundle coverage with a worker-scoped capture wrapper",
+        "Add the second independent rater the diagnosis protocol requires"
+      ],
+      "source_ids": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "number": 13,
+      "role": "sources",
+      "visual": "sources",
+      "title": "Sources"
+    },
+    {
+      "number": 14,
+      "role": "closing",
+      "visual": "closing",
+      "title": "Reliability is a property of the test-execution system",
+      "subtitle": "50.0% to 12.5% to 0.0%, with the residue diagnosable from a trace instead of a rerun"
+    }
+  ]
+}
